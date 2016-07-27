@@ -1,5 +1,4 @@
 
-
 ## 简介
 
 Aviator是一个高性能、轻量级的 java 语言实现的表达式求值引擎, 主要用于各种表达式的动态求值。现在已经有很多开源可用的 java 表达式求值引擎,为什么还需要 Avaitor 呢?  
@@ -11,15 +10,14 @@ Aviator支持大部分运算操作符, 包括算术操作符、关系运算符�
 
 Aviator依赖了`commons-beanutils`, 使用Aviator可以添加下面的maven依赖:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
 
+```xml
     <dependency>
         <groupId>com.googlecode.aviator</groupId>
         <artifactId>aviator</artifactId>
         <version>2.3.3</version>
     </dependency>
-
-</div>
+```
 
 ## 使用手册
 
@@ -27,8 +25,7 @@ Aviator依赖了`commons-beanutils`, 使用Aviator可以添加下面的maven依�
 
 Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这个入口类来处理, 最简单的例子, 执行一个计算`1+2+3`的表达式:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
-
+```java
     import com.googlecode.aviator.AviatorEvaluator;
     public class TestAviator {
         public static void main(String[] args) {
@@ -36,8 +33,7 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
             System.out.println(result);
         }
     }
-
-</div>
+```
 
 细心的朋友肯定注意到结果是`Long`,而不是`Integer`。这是因为`Aviator`的数值类型仅支持`Long`和`Double`, 任何整数都将转换成`Long`, 任何浮点数都将转换为`Double`, 包括用户传入的变量数值。这个例子的打印结果将是正确答案`6`。
 
@@ -45,8 +41,7 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
 
 想让Aviator对你`say hello`吗? 很简单, 传入你的名字, 让Aviator负责字符串的相加:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
-
+```java
     public class TestAviator {
         public static void main(String[] args) {
             String yourName = "Michael";
@@ -57,30 +52,30 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
         }
     }
 
-</div>
+```
 
 上面的例子演示了怎么向表达式传入变量值, 表达式中的`yourName`是一个变量, 默认为`null`, 通过传入`Map<String,Object>`的变量绑定环境, 将`yourName`设置为你输入的名称。 `env` 的`key`是变量名, `value`是变量的值。  
 上面例子中的`'hello '`是一个`Aviator`的`String`, `Aviator`的`String`是任何用单引号或者双引号括起来的字符序列, `String`可以比较大小(基于`unicode`顺序), 可以参与正则匹配, 可以与任何对象相加, 任何对象与`String`相加结果为`String`。 `String`中也可以有转义字符,如`\n、\\、\'` 等。
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.execute(" 'a\"b' ");           // 字符串 a"b
     AviatorEvaluator.execute(" \"a\'b\" ");         // 字符串 a'b
     AviatorEvaluator.execute(" 'hello ' + 3 ");     // 字符串 hello 3
     AviatorEvaluator.execute(" 'hello '+ unknow "); // 字符串 hello null
 
-</div>
+```
 
 ### exec 方法
 
 Aviator 2.2 开始新增加一个`exec`方法, 可以更方便地传入变量并执行, 而不需要构造`env`这个`map`了:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     String name = "dennis";
     AviatorEvaluator.exec(" 'hello ' + yourName ", name); // hello dennis
 
-</div>
+```
 
 只要在`exec`中按照变量在表达式中的出现顺序传入变量值就可以执行, 不需要构建`Map`了。
 
@@ -88,20 +83,20 @@ Aviator 2.2 开始新增加一个`exec`方法, 可以更方便地传入变量并
 
 Aviator 支持函数调用, 函数调用的风格类似 lua, 下面的例子获取字符串的长度:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.execute("string.length('hello')");  // 5
 
-</div>
+```
 
 `string.length('hello')`是一个函数调用, `string.length`是一个函数, `'hello'`是调用的参数。  
 再用`string.substring`来截取字符串:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.execute("string.contains(\"test\", string.substring('hello', 1, 2))");  // true
 
-</div>
+```
 
 通过`string.substring('hello', 1, 2)`获取字符串`'e'`, 然后通过函数`string.contains`判断`e`是否在`'test'`中。可以看到, 函数可以嵌套调用。  
 Aviator 的内置函数列表请看后面。
@@ -112,7 +107,7 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
 
 可以看一个例子,我们实现一个`add`函数来做数值的相加:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public class TestAviator {
         public static void main(String[] args) {
@@ -134,7 +129,7 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
         }
     }
 
-</div>
+```
 
 注册函数通过`AviatorEvaluator.addFunction`方法, 移除可以通过`removeFunction`。
 
@@ -142,7 +137,7 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
 
 上面提到的例子都是直接执行表达式, 事实上 Aviator 背后都帮你做了编译并执行的工作。 你可以自己先编译表达式, 返回一个编译的结果, 然后传入不同的`env`来复用编译结果, 提高性能, 这是更推荐的使用方式:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public class TestAviator {
         public static void main(String[] args) {
@@ -159,26 +154,26 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
         }
     }
 
-</div>
+```
 
 通过`compile`方法可以将表达式编译成`Expression`的中间对象, 当要执行表达式的时候传入`env`并调用`Expression`的`execute`方法即可。 表达式中使用了括号来强制优先级, 这个例子还使用了`>`用于比较数值大小, 比较运算符`!=、==、>、>=、<、<=`不仅可以用于数值, 也可以用于`String、Pattern、Boolean`等等, 甚至是任何用户传入的两个都实现了`java.lang.Comparable`接口的对象之间。
 
 编译后的结果你可以自己缓存, 也可以交给 Aviator 帮你缓存, `AviatorEvaluator`内部有一个全局的缓存池, 如果你决定缓存编译结果, 可以通过:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static Expression compile(String expression, boolean cached)
 
-</div>
+```
 
 将`cached`设置为`true`即可, 那么下次编译同一个表达式的时候将直接返回上一次编译的结果。  
 使缓存失效通过:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void invalidateCache(String expression)
 
-</div>
+```
 
 方法。
 
@@ -186,7 +181,7 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
 
 可以通过中括号去访问数组和`java.util.List`对象, 可以通过`map.key`访问`java.util.Map`中`key`对应的`value`, 一个例子:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         final List<String> list = new ArrayList<String>();
@@ -207,17 +202,17 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
         System.out.println(AviatorEvaluator.execute("'today is ' + mmap.date ", env));  // today is Wed Feb 24 17:31:45 CST 2016
     }
 
-</div>
+```
 
 ### 三元操作符
 
 Aviator 不提供`if else`语句, 但是提供了三元操作符`?:`用于条件判断,使用上与 java 没有什么不同:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.exec("a>0? 'yes':'no'", 1);  // yes
 
-</div>
+```
 
 Aviator 的三元表达式对于两个分支的结果类型并不要求一致,可以是任何类型,这一点与 java 不同。
 
@@ -225,7 +220,7 @@ Aviator 的三元表达式对于两个分支的结果类型并不要求一致,�
 
 Aviator 支持类 Ruby 和 Perl 风格的表达式匹配运算,通过`=~`操作符, 如下面这个例子匹配 email 并提取用户名返回:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         String email = "killme2008@gmail.com";
@@ -235,7 +230,7 @@ Aviator 支持类 Ruby 和 Perl 风格的表达式匹配运算,通过`=~`操作�
         System.out.println(username); // killme2008
     }
 
-</div>
+```
 
 `email`与正则表达式`/([\\w0-8]+@\\w+[\\.\\w+]+)/`通过`=~`操作符来匹配,结果为一个 `Boolean` 类 型, 因此可以用于三元表达式判断,匹配成功的时候返回`$1`,指代正则表达式的分组 1,也就是用户名,否则返回`unknown`。
 
@@ -248,7 +243,7 @@ Aviator 的正则表达式规则跟 Java 完全一样,因为内部其实就是�
 Aviator 有个方便用户使用变量的语法糖, 当你要访问变量`a`中的某个属性`b`, 那么你可以通过`a.b`访问到, 更进一步, `a.b.c`将访问变量`a`的`b`属性中的`c`属性值, 推广开来也就是说 Aviator 可以将变量声明为嵌套访问的形式。  
 `TestAviator`类符合`JavaBean`规范, 并且是 `public` 的，我们就可以使用语法糖:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public class TestAviator {
         int i;
@@ -272,13 +267,13 @@ Aviator 有个方便用户使用变量的语法糖, 当你要访问变量`a`中�
         }
     }
 
-</div>
+```
 
 ### nil 对象
 
 `nil`是 Aviator 内置的常量,类似 java 中的`null`,表示空的值。`nil`跟`null`不同的在于,在 java 中`null`只能使用在`==、!=`的比较运算符,而`nil`还可以使用`>、>=、<、<=`等比较运算符。 Aviator 规定,任何对象都比`nil`大除了`nil`本身。用户传入的变量如果为`null`,将自动以`nil`替代。
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.execute("nil == nil");   //true
     AviatorEvaluator.execute(" 3> nil");      //true
@@ -286,7 +281,7 @@ Aviator 有个方便用户使用变量的语法糖, 当你要访问变量`a`中�
     AviatorEvaluator.execute(" ' '>nil ");    //true
     AviatorEvaluator.execute(" a==nil ");     //true, a 是 null
 
-</div>
+```
 
 `nil`与`String`相加的时候,跟 java 一样显示为 `null`
 
@@ -294,7 +289,7 @@ Aviator 有个方便用户使用变量的语法糖, 当你要访问变量`a`中�
 
 Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字符串的形式,并且要求是形如 “yyyy-MM-dd HH:mm:ss:SS”的字符串,否则都将报错。 字符串跟`java.util.Date`比较的时候将自动转换为`Date`对象进行比较:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         Map<String, Object> env = new HashMap<String, Object>();
@@ -312,7 +307,7 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
         System.out.println(result);  // true
     }
 
-</div>
+```
 
 也就是说`String`除了能跟`String`比较之外,还能跟`nil`和`java.util.Date`对象比较。
 
@@ -320,13 +315,13 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
 
 从 2.3.0 版本开始,aviator 开始支持大数字计算和特定精度的计算, 本质上就是支持`java.math.BigInteger`和`java.math.BigDecimal`两种类型, 这两种类型在 aviator 中简称 为`big int`和`decimal`类型。 类似`99999999999999999999999999999999`这样的数字在 Java 语言里是没办法编译通过 的, 因为它超过了`Long`类型的范围, 只能用`BigInteger`来封装。但是 aviator 通过包装,可 以直接支持这种大整数的计算,例如:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         System.out.println(AviatorEvaluator.exec("99999999999999999999999999999999 + 99999999999999999999999999999999"));
     }
 
-</div>
+```
 
 结果为类型`big int`的: `199999999999999999999999999999998`
 
@@ -344,7 +339,7 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
 
 `big int`和`decimal`的运算,跟其他数字类型`long,double`没有什么区别,操作符仍然是一样的。 aviator重载了基本算术操作符来支持这两种新类型:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         Object rt = AviatorEvaluator.exec("9223372036854775807100.356M * 2");
@@ -362,7 +357,7 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
         System.out.println(rt + " " + rt.getClass());  // 2.951479054745007313280155218459508E+34 class java.math.BigDecimal
     }
 
-</div>
+```
 
 #### 类型转换和提升
 
@@ -380,11 +375,11 @@ Java 的`java.math.BigDecimal`通过`java.math.MathContext`支持特定精度的
 
 默认 Aviator 的计算精度为`MathContext.DECIMAL128`,你可以自定义精度, 通过:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.setMathContext(MathContext.DECIMAL64);
 
-</div>
+```
 
 即可设置,更多关于`decimal`的精度问题请看`java.math.BigDecimal`的 javadoc 文档。
 
@@ -394,7 +389,7 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 
 例如,假设我有个 `list`:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     public static void main(String[] args) {
         Map<String, Object> env = new HashMap<String, Object>();
@@ -416,7 +411,7 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
         AviatorEvaluator.execute("map(list,println)", env);
     }
 
-</div>
+```
 
 我们可以:
 
@@ -431,37 +426,37 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 
 默认 `AviatorEvaluator` 以执行速度优先:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.setOptimize(AviatorEvaluator.EVAL);
 
-</div>
+```
 
 你可以修改为编译速度优先,这样不会做编译优化:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.setOptimize(AviatorEvaluator.COMPILE);
 
-</div>
+```
 
 ### 调试信息
 
 从 2.1.1.版本开始,Aviator允许设置输出每个表达式生成的字节码,只要设置`trace`为`true`即可:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.setTrace(true);
 
-</div>
+```
 
 方便用户做跟踪和调试。默认是输出到标准输出,你可以改变输出指向:
 
-<div class="highlighter-rouge" style="color:rgb(51,51,51); font-family:'Helvetica Neue',Helvetica,'Lucida Grande',Arial,'Hiragino Sans GB','Microsoft Yahei','WenQuanYi Micro Hei',sans-serif; font-size:16px; line-height:24px">
+```java
 
     AviatorEvaluator.setTraceOutputStream(new FileOutputStream(new File("aviator.log")));
 
-</div>
+```
 
 ## 语法手册
 
