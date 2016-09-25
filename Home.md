@@ -383,6 +383,12 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
 
 用户也可以通过变量传入这两种类型来参与计算。
 
+如果用户觉的给浮点数添加 `M` 后缀比较繁琐，也可以强制所有浮点数解析为 BigDecimal，通过代码开启下列选项即可：
+
+```java
+    AviatorEvaluator.setOption(Options.ALWAYS_USE_DOUBLE_AS_DECIMAL, true);
+```
+
 #### 运算
 
 `big int`和`decimal`的运算,跟其他数字类型`long,double`没有什么区别,操作符仍然是一样的。 aviator重载了基本算术操作符来支持这两种新类型:
