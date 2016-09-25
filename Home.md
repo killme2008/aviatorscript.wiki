@@ -17,7 +17,7 @@ Aviator依赖了`commons-beanutils`, 使用Aviator可以添加下面的maven依�
     <dependency>
         <groupId>com.googlecode.aviator</groupId>
         <artifactId>aviator</artifactId>
-        <version>2.3.3</version>
+        <version>2.3.4</version>
     </dependency>
 ```
 
@@ -38,6 +38,12 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
 ```
 
 细心的朋友肯定注意到结果是`Long`,而不是`Integer`。这是因为`Aviator`的数值类型仅支持`Long`和`Double`, 任何整数都将转换成`Long`, 任何浮点数都将转换为`Double`, 包括用户传入的变量数值。这个例子的打印结果将是正确答案`6`。
+
+例外情况是，如果开启了 `ALWAYS_USE_DOUBLE_AS_DECIMAL` 选项，那么在表达式中出现的浮点数都将解析为 BigDecimal，这是为了方便一些用户要求高精度的计算，又不想额外地给浮点数加上 `M` 后缀标记为 BigDecimal：
+
+```java
+    AviatorEvaluator.setOption(Options.ALWAYS_USE_DOUBLE_AS_DECIMAL, true);
+```
 
 ### 使用变量
 
@@ -380,7 +386,7 @@ Java 的`java.math.BigDecimal`通过`java.math.MathContext`支持特定精度的
 
 ```java
 
-    AviatorEvaluator.setMathContext(MathContext.DECIMAL64);
+    AviatorEvaluator.setOption(Options.MATH_CONTEXT, MathContext.DECIMAL64);
 
 ```
 
@@ -431,7 +437,7 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 
 ```java
 
-    AviatorEvaluator.setOptimize(AviatorEvaluator.EVAL);
+    AviatorEvaluator.setOption(Options.OPTIMIZE_LEVEL, AviatorEvaluator.EVAL);
 
 ```
 
@@ -439,21 +445,22 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 
 ```java
 
-    AviatorEvaluator.setOptimize(AviatorEvaluator.COMPILE);
+   AviatorEvaluator.setOption(Options.OPTIMIZE_LEVEL, AviatorEvaluator.COMPILE); 
 
 ```
 
 ### 调试信息
 
-从 2.1.1.版本开始,Aviator允许设置输出每个表达式生成的字节码,只要设置`trace`为`true`即可:
+如果想查看每个表达式生成的字节码，可以通过打开 Trace 选项：
 
 ```java
-
-    AviatorEvaluator.setTrace(true);
+    import com.googlecode.aviator.Options;
+    ......
+    AviatorEvaluator.setOption(Options.TRACE, true);
 
 ```
 
-方便用户做跟踪和调试。默认是输出到标准输出,你可以改变输出指向:
+默认是打印到标准输出,你可以改变输出指向:
 
 ```java
 
