@@ -226,7 +226,11 @@ com.example.TestFunction
 com.example.GetFirstNonNullFunction
 ```
 
-那么 Aviator 将在 JVM 启动的时候自动加载这些自定义函数，配置文件中以 `#` 开头的行将被认为是注释。如果你想自定义文件路径，可以通过传入环境变量 `-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config` 来设置。
+那么 Aviator 将在 JVM 启动的时候自动加载这些自定义函数，配置文件中以 `#` 开头的行将被认为是注释。如果你想自定义文件路径，可以通过传入环境变量 
+
+`-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config`
+
+来设置。
 
 ### 编译表达式
 
