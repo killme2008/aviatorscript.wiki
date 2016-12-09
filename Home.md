@@ -10,6 +10,7 @@ Table of Contents
       * [exec 方法](#exec-方法)
       * [调用函数](#调用函数)
       * [自定义函数](#自定义函数)
+      * [加载自定义函数列表](#加载自定义函数列表)
       * [编译表达式](#编译表达式)
       * [访问数组和集合](#访问数组和集合)
       * [三元操作符](#三元操作符)
@@ -176,10 +177,56 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
             return "add";
         }
     }
-
 ```
 
 注册函数通过`AviatorEvaluator.addFunction`方法, 移除可以通过`removeFunction`。
+
+如果你的参数个数不确定，可以继承 `AbstractVariadicFunction` 类，只要实现其中的 `variadicCall` 方法即可，比如我们实现一个找到第一个参数不为 null 的函数：
+
+```java
+public class GetFirstNonNullFunction extends AbstractVariadicFunction {
+
+    public AviatorObject variadicCall(Map<String, Object> env, AviatorObject... args) {
+        if (args != null) {
+            for (AviatorObject arg : args) {
+                if (arg.getValue(env) != null) {
+                    return arg;
+                }
+            }
+        }
+        return new AviatorString(null);
+    }
+
+
+    @Override
+    public String getName() {
+        return "getFirstNonNull";
+    }
+
+}
+```
+
+注册后使用就可以传入不定参数了：
+
+```java
+getFirstNonNull(1);
+getFirstNonNull(1,2,3,4,null,5);
+getFirstNonNull(a,b,c,d);
+```
+
+当然，同时你仍然覆写特定的 `call` 方法来自定义实现。
+
+### 加载自定义函数列表
+
+除了通过代码的方式 `AviatorEvaluator.addFunction` 来添加自定义函数之外，你可以在 classpath 下放置一个配置文件 `aviator_functions.config`，内容是一行一行的自定义函数类的完整名称，例如：
+
+```
+# 这是一行注释
+com.example.TestFunction
+com.example.GetFirstNonNullFunction
+```
+
+那么 Aviator 将在 JVM 启动的时候自动加载这些自定义函数，配置文件中以 `#` 开头的行将被认为是注释。如果你想自定义文件路径，可以通过传入环境变量 `-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config` 来设置。
 
 ### 编译表达式
 
@@ -595,6 +642,14 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 <td style="padding:4px 8px">rand()</td>
 
 <td style="padding:4px 8px">返回一个介于 0-1 的随机数,double 类型</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">rand(n)</td>
+
+<td style="padding:4px 8px">返回一个介于 0- n 的随机数,long 类型</td>
 
 </tr>
 
