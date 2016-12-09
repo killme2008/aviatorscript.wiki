@@ -179,7 +179,7 @@ Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`
     }
 ```
 
-注册函数通过`AviatorEvaluator.addFunction`方法, 移除可以通过`removeFunction`。
+注册函数通过`AviatorEvaluator.addFunction`方法, 移除可以通过`removeFunction`。另外， FunctionUtils 提供了一些方便参数类型转换的方法。
 
 如果你的参数个数不确定，可以继承 `AbstractVariadicFunction` 类，只要实现其中的 `variadicCall` 方法即可，比如我们实现一个找到第一个参数不为 null 的函数：
 
