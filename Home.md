@@ -36,6 +36,7 @@ Table of Contents
         * [匹配运算符](#匹配运算符)
         * [三元运算符](#三元运算符)
    * [内置函数](#内置函数)
+   * [JavaDoc](http://fnil.net/aviator/apidocs/)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
