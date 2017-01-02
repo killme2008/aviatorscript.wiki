@@ -304,6 +304,12 @@ com.example.GetFirstNonNullFunction
 
 ```
 
+如果函数调用或者括号表达式结果是一个数组或者List，你同样可以可以通过 `[index]` 访问：
+
+```java
+  assertEquals("a", AviatorEvaluator.exec("string.split(s,',')[0]", "a,b,c,d"));
+```
+
 ### 三元操作符
 
 Aviator 不提供`if else`语句, 但是提供了三元操作符`?:`用于条件判断,使用上与 java 没有什么不同:
