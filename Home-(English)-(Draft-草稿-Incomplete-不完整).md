@@ -51,7 +51,7 @@ Aviator支持大部分运算操作符, 包括算术操作符、关系运算符�
 
 ## Package dependencies
 
-Aviator依赖了`commons-beanutils`, 使用Aviator可以添加下面的maven依赖:
+Aviator depends on `commons-beanutils`, 使用Aviator可以添加下面的maven依赖:
 
 
 ```xml
@@ -160,7 +160,7 @@ In addition to Aviator's built-in functions, custom functions are also supported
 
     public class TestAviator {
         public static void main(String[] args) {
-            //注册函数
+            //Register function.
             AviatorEvaluator.addFunction(new AddFunction());
             System.out.println(AviatorEvaluator.execute("add(1, 2)"));           // 3.0
             System.out.println(AviatorEvaluator.execute("add(add(1, 2), 100)")); // 103.0
@@ -218,10 +218,10 @@ getFirstNonNull(a,b,c,d);
 
 ### 加载自定义函数列表
 
-除了通过代码的方式 `AviatorEvaluator.addFunction` 来添加自定义函数之外，你可以在 classpath 下放置一个配置文件 `aviator_functions.config`，内容是一行一行的自定义函数类的完整名称，例如：
+In addition to adding custom functions by way of `AviatorEvaluator.addFunction`, you can add a configuration file under classpath by way of `aviator_functions.config`. Content is a list of lines containing the complete names of the custom functions. For example:
 
 ```
-# 这是一行注释
+# This is a comment line.
 com.example.TestFunction
 com.example.GetFirstNonNullFunction
 ```
@@ -230,7 +230,7 @@ com.example.GetFirstNonNullFunction
 
 `-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config`
 
-来设置。
+To install.
 
 ### 编译表达式
 
@@ -629,9 +629,9 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <tr style="">
 
-<th style="padding:4px 8px">函数名称</th>
+<th style="padding:4px 8px">Function name</th>
 
-<th style="padding:4px 8px">说明</th>
+<th style="padding:4px 8px">Description</th>
 
 </tr>
 
@@ -643,7 +643,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">sysdate()</td>
 
-<td style="padding:4px 8px">返回当前日期对象 java.util.Date</td>
+<td style="padding:4px 8px">Returns the current date object ( java.util.Date ).</td>
 
 </tr>
 
@@ -651,7 +651,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">rand()</td>
 
-<td style="padding:4px 8px">返回一个介于 0-1 的随机数,double 类型</td>
+<td style="padding:4px 8px">Returns a random number between 0-1 (double type).</td>
 
 </tr>
 
@@ -659,7 +659,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">rand(n)</td>
 
-<td style="padding:4px 8px">返回一个介于 0- n 的随机数,long 类型</td>
+<td style="padding:4px 8px">Returns a random number between 0-n (long type).</td>
 
 </tr>
 
@@ -923,7 +923,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.eq(value)</td>
 
-<td style="padding:4px 8px">返回一个谓词,用来判断传入的参数是否跟 value 相等,用于 filter 函数,如filter(seq,seq.eq(3)) 过滤返回等于3 的元素组成的集合</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether equal to value. Used for filter functions, such as filter(seq,seq.eq(3)), which returns a collection of elements equal to 3.</td>
 
 </tr>
 
@@ -931,7 +931,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.neq(value)</td>
 
-<td style="padding:4px 8px">与 seq.eq 类似,返回判断不等于的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether NOT equal to value.</td>
 
 </tr>
 
@@ -939,7 +939,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.gt(value)</td>
 
-<td style="padding:4px 8px">返回判断大于 value 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether greater than value.</td>
 
 </tr>
 
@@ -947,7 +947,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.ge(value)</td>
 
-<td style="padding:4px 8px">返回判断大于等于 value 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether greater than or equal to value.</td>
 
 </tr>
 
@@ -955,7 +955,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.lt(value)</td>
 
-<td style="padding:4px 8px">返回判断小于 value 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether less than value.</td>
 
 </tr>
 
@@ -963,7 +963,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.le(value)</td>
 
-<td style="padding:4px 8px">返回判断小于等于 value 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether less than or equal to value.</td>
 
 </tr>
 
@@ -971,7 +971,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.nil()</td>
 
-<td style="padding:4px 8px">返回判断是否为 nil 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether it's nil.</td>
 
 </tr>
 
@@ -979,7 +979,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.exists()</td>
 
-<td style="padding:4px 8px">返回判断不为 nil 的谓词</td>
+<td style="padding:4px 8px">Returns a predicate that evaluates whether it's NOT nil.</td>
 
 </tr>
 
