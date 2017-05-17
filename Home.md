@@ -939,6 +939,30 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <tr style="">
 
+<td style="padding:4px 8px">seq.every(seq, fun)</td>
+
+<td style="padding:4px 8px">fun 接收集合的每个元素作为唯一参数，返回 true 或 false。当集合里的每个元素调用 fun 后都返回 true 的时候，整个调用结果为 true，否则为 false。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.not_any(seq, fun)</td>
+
+<td style="padding:4px 8px">fun 接收集合的每个元素作为唯一参数，返回 true 或 false。当集合里的每个元素调用 fun 后都返回 false 的时候，整个调用结果为 true，否则为 false。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.some(seq, fun)</td>
+
+<td style="padding:4px 8px">fun 接收集合的每个元素作为唯一参数，返回 true 或 false。当集合里的只要有一个元素调用 fun 后返回 true 的时候，整个调用结果立即为 true，否则为 false。</td>
+
+</tr>
+
+<tr style="">
+
 <td style="padding:4px 8px">seq.eq(value)</td>
 
 <td style="padding:4px 8px">返回一个谓词,用来判断传入的参数是否跟 value 相等,用于 filter 函数,如filter(seq,seq.eq(3)) 过滤返回等于3 的元素组成的集合</td>
@@ -998,6 +1022,23 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 <td style="padding:4px 8px">seq.exists()</td>
 
 <td style="padding:4px 8px">返回判断不为 nil 的谓词</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.and(p1, p2, p3, ...)</td>
+
+<td style="padding:4px 8px">组合两个谓词函数，返回一个新的谓词函数，当今仅当 p1、p2、p3 ...等所有函数都返回 true 的时候，新函数返回 true</td>
+
+</tr>
+
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.or(p1, p2, p3, ...)</td>
+
+<td style="padding:4px 8px">组合两个谓词函数，返回一个新的谓词函数，当 p1, p2, p3... 其中一个返回 true 的时候，新函数立即返回 true，否则返回 false。</td>
 
 </tr>
 
