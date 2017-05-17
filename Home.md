@@ -375,6 +375,14 @@ Aviator 有个方便用户使用变量的语法糖, 当你要访问变量`a`中�
 
 ```
 
+对于深度嵌套并且同时有数组的变量访问，例如 `foo.bars[1].name`，从 3.1.0 版本开始， aviator 通过引用变量来支持（quote variable)：
+
+```java
+AviatorEvaluator.execute("'hello,' + #foo.bars[1].name", env)
+```
+
+引用变量要求以 `#` 符号开始，并且变量名中不能包含其他变量，也就是并不支持 `#foo.bars[i].name` 这样的访问，如果有此类特殊需求，请通过[自定义函数](#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%87%BD%E6%95%B0)实现。
+
 ### nil 对象
 
 `nil`是 Aviator 内置的常量,类似 java 中的`null`,表示空的值。`nil`跟`null`不同的在于,在 java 中`null`只能使用在`==、!=`的比较运算符,而`nil`还可以使用`>、>=、<、<=`等比较运算符。 Aviator 规定,任何对象都比`nil`大除了`nil`本身。用户传入的变量如果为`null`,将自动以`nil`替代。
