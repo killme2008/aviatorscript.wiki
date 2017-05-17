@@ -542,6 +542,15 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 *   排序: `sort(list)`
 *   遍历整个集合: `map(list,println)`, `map`接受的第二个函数将作用于集合中的每个元素,这里简单地调用`println`打印每个元素
 
+其他还有：
+
+* `seq.some(list, pred)` 当集合中只要有一个元素满足谓词函数 pred 返回 true，立即返回 true，否则为 false。
+* `seq.every(list, pred)` 当集合里的每个元素都满足谓词函数 pred 返回 true，则结果为 true，否则返回 false。
+* `seq.not_any(list, pred)`，当集合里的每个元素都满足谓词函数 pred 返回 false，则结果为 true，否则返回 false。
+
+以及 `seq.or(p1, p2)` 和 `seq.and(p1, p2)` 用于组合 `seq.gt`、`seq.lt` 等谓词函数。
+
+
 ### 两种运行模式
 
 默认 `AviatorEvaluator` 以执行速度优先:
