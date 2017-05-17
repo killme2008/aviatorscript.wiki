@@ -548,7 +548,7 @@ aviator 拥有强大的操作集合和数组的 `seq` 库。整个库风格类
 * `seq.every(list, pred)` 当集合里的每个元素都满足谓词函数 pred 返回 true，则结果为 true，否则返回 false。
 * `seq.not_any(list, pred)`，当集合里的每个元素都满足谓词函数 pred 返回 false，则结果为 true，否则返回 false。
 
-以及 `seq.or(p1, p2)` 和 `seq.and(p1, p2)` 用于组合 `seq.gt`、`seq.lt` 等谓词函数。
+以及 `seq.or(p1, p2, ...)` 和 `seq.and(p1, p2, ...)` 用于组合 `seq.gt`、`seq.lt` 等谓词函数。
 
 
 ### 两种运行模式
@@ -1029,7 +1029,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.and(p1, p2, p3, ...)</td>
 
-<td style="padding:4px 8px">组合两个谓词函数，返回一个新的谓词函数，当今仅当 p1、p2、p3 ...等所有函数都返回 true 的时候，新函数返回 true</td>
+<td style="padding:4px 8px">组合多个谓词函数，返回一个新的谓词函数，当今仅当 p1、p2、p3 ...等所有函数都返回 true 的时候，新函数返回 true</td>
 
 </tr>
 
@@ -1038,7 +1038,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">seq.or(p1, p2, p3, ...)</td>
 
-<td style="padding:4px 8px">组合两个谓词函数，返回一个新的谓词函数，当 p1, p2, p3... 其中一个返回 true 的时候，新函数立即返回 true，否则返回 false。</td>
+<td style="padding:4px 8px">组合多个谓词函数，返回一个新的谓词函数，当 p1, p2, p3... 其中一个返回 true 的时候，新函数立即返回 true，否则返回 false。</td>
 
 </tr>
 
