@@ -58,7 +58,7 @@ Aviator依赖了`commons-beanutils`, 使用Aviator可以添加下面的maven依�
     <dependency>
         <groupId>com.googlecode.aviator</groupId>
         <artifactId>aviator</artifactId>
-        <version>2.3.4</version>
+        <version>{version}</version>
     </dependency>
 ```
 
@@ -85,6 +85,8 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
 ```java
     AviatorEvaluator.setOption(Options.ALWAYS_USE_DOUBLE_AS_DECIMAL, true);
 ```
+
+Aviator 的示例代码可以在 [example](https://github.com/killme2008/aviator/tree/master/src/test/java/com/googlecode/aviator/example) 里找到。
 
 ### 使用变量
 
