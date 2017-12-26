@@ -386,7 +386,7 @@ Aviator 支持类 Ruby 和 Perl 风格的表达式匹配运算,通过`=~`操作�
 
 Aviator 在表达式级别支持正则表达式,通过`//`括起来的字符序列构成一个正则表达式,正则表达式可以用于匹配(作为`=~`的右操作数)、比较大小。但是匹配仅能与字符串进行匹配。匹配成功后, Aviator 会自动将匹配成功的捕获分组(capturing groups) 放入 env `${num}`的变量中,其中`$0` 指代整个匹配的字符串,而`$1`表示第一个分组，`$2`表示第二个分组以此类推。
 
-**请注意，分组捕获放入 `env` 是默认开启的，因此如果传入的 env 不是线程安全并且被并发使用，可能存在线程安全的隐患。**关闭分组匹配，可以通过 `AviatorEvaluator.setOption(Options.PUT_CAPTURING_GROUPS_INTO_ENV, false);` 来关闭。
+**请注意，分组捕获放入 `env` 是默认开启的，因此如果传入的 env 不是线程安全并且被并发使用，可能存在线程安全的隐患**。关闭分组匹配，可以通过 `AviatorEvaluator.setOption(Options.PUT_CAPTURING_GROUPS_INTO_ENV, false);` 来关闭，对性能有稍许好处。
 
 Aviator 的正则表达式规则跟 Java 完全一样,因为内部其实就是使用`java.util.regex.Pattern`做编译的。
 
