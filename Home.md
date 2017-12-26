@@ -46,7 +46,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 Aviator是一个高性能、轻量级的 java 语言实现的表达式求值引擎, 主要用于各种表达式的动态求值。现在已经有很多开源可用的 java 表达式求值引擎,为什么还需要 Avaitor 呢?  
 
-Aviator的设计目标是轻量级和高性能,相比于Groovy、JRuby的笨重, Aviator非常小, 加上依赖包也才450K,不算依赖包的话只有 70K; 当然, Aviator的语法是受限的, 它不是一门完整的语言, 而只是语言的一小部分集合。  
+Aviator的设计目标是轻量级和高性能,相比于Groovy、JRuby的笨重, Aviator非常小, 加上依赖包也才 537K,不算依赖包的话只有 70K; 当然, Aviator的语法是受限的, 它不是一门完整的语言, 而只是语言的一小部分集合。  
 
 其次, Aviator的实现思路与其他轻量级的求值器很不相同, 其他求值器一般都是通过解释的方式运行, 而Aviator则是直接将表达式编译成 JVM 字节码, 交给 JVM 去执行。简单来说, Aviator的定位是介于 Groovy 这样的重量级脚本语言和 IKExpression 这样的轻量级表达式引擎之间。  
 
@@ -250,6 +250,32 @@ com.example.GetFirstNonNullFunction
 来设置。
 
 ### 重载运算符
+
+Aviator 支持的运算符参见[操作符](#操作符)一节。部分用户可能有重载这些内置运算符的需求，例如在 Excel 里， `&` 不是位运算，而是字符串连接符，那么你可以通过 3.3.0 版本支持的运算符重载来实现：
+
+```java
+      AviatorEvaluator.addOpFunction(OperatorType.BIT_AND, new AbstractFunction() {
+
+      @Override
+      public AviatorObject call(Map<String, Object> env, AviatorObject arg1, AviatorObject arg2) {
+        return new AviatorString(arg1.getValue(env).toString() + arg2.getValue(env).toString());
+      }
+
+      @Override
+      public String getName() {
+        return "&";
+      }
+    });
+```
+
+`AviatorEvaluator.addOpFunction(opType, func)` 就可以重载指定的运算符，重载后运行即可看到：
+
+```java
+ assertEquals("43", AviatorEvaluator.exec("a&3", 4));
+ assertEquals("hello world", AviatorEvaluator.exec("a&' world'", "hello"));
+```
+
+请注意，运算符重载使用不当，一定程度上会带来混乱，并且有一定的性能损失，请慎重使用。
 
 ### 编译表达式
 
