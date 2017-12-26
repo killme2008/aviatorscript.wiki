@@ -37,7 +37,7 @@ Table of Contents
         * [匹配运算符](#匹配运算符)
         * [三元运算符](#三元运算符)
    * [内置函数](#内置函数)
-   * [更多选项](#更多选项)
+   * [选项列表](#选项列表)
    * [JavaDoc](http://fnil.net/aviator/apidocs/)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
@@ -1092,4 +1092,14 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 </table>
 
-### 更多选项
+### 选项列表
+
+`AviatorEvaluator.setOption(opt, val)` 支持的运行时选项包括：
+
+1. `OPTIMIZE_LEVEL`： 优化级别，可以是 `AviatorEvaluator.EVAL` 或者 `AviatorEvaluator.COMPILE`，分别表示执行速度优先还是编译速度优先。默认是 `EVAL`。执行速度优先，会在编译期做一些简单优化，适合表达式相对固定，编译后长期重复运行的场景。
+2. `MATH_CONTEXT`： BigDecmail 的运算精度，默认是 `java.math.MathContext.DECIMAL128`。
+3. `PUT_CAPTURING_GROUPS_INTO_ENV`：是否捕获正则表达式匹配的分组，默认为 true，如果无需获取匹配分组结果，可关闭该选项获得些许性能提升。
+4. `ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL`：将浮点数都解析为 BigDecimal，默认为 false 关闭。
+5. `TRACE_EVAL`：跟踪表达式执行过程，默认为 false 关闭。打开后将在标准输出打印每个表达式的求值过程，**该选项极大地影响性能，并且将关闭逻辑运算符的短路运算，请不要在生产环境打开**。
+
+
