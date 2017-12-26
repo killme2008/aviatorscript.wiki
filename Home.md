@@ -11,6 +11,7 @@ Table of Contents
       * [调用函数](#调用函数)
       * [自定义函数](#自定义函数)
       * [加载自定义函数列表](#加载自定义函数列表)
+      * [重载运算符](#重载运算符)
       * [编译表达式](#编译表达式)
       * [访问数组和集合](#访问数组和集合)
       * [三元操作符](#三元操作符)
@@ -36,6 +37,7 @@ Table of Contents
         * [匹配运算符](#匹配运算符)
         * [三元运算符](#三元运算符)
    * [内置函数](#内置函数)
+   * [更多选项[(#更多选项)
    * [JavaDoc](http://fnil.net/aviator/apidocs/)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
@@ -246,6 +248,8 @@ com.example.GetFirstNonNullFunction
 `-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config`
 
 来设置。
+
+### 重载运算符
 
 ### 编译表达式
 
@@ -1059,3 +1063,5 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 </tbody>
 
 </table>
+
+### 更多选项
