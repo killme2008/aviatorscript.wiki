@@ -52,12 +52,12 @@ Aviator 的特性：
 
 1. 支持绝大多数运算操作符，包括算术操作符、关系运算符、逻辑操作符、位运算符、正则匹配操作符(`=~`)、三元表达式(`?:`)
 2. 支持操作符优先级和括号强制设定优先级
-3. 内置一套强大的常用函数
-4. 可自定义函数，易于扩展
-5. 可重载操作符
-6. 支持大数运算
-7. 性能优秀
-
+3. 支持丰富类型，例如nil、整数和浮点数、字符串、正则表达式、日期、变量等，支持自动类型转换。
+4. 内置一套强大的常用函数库
+5. 可自定义函数，易于扩展
+6. 可重载操作符
+7. 支持大数运算(BigInteger)和高精度运算(BigDecimal)
+8. 性能优秀
 
 ## 包依赖
 
@@ -92,10 +92,10 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
 
 细心的朋友肯定注意到结果是`Long`,而不是`Integer`。这是因为`Aviator`的数值类型仅支持`Long`和`Double`, 任何整数都将转换成`Long`, 任何浮点数都将转换为`Double`, 包括用户传入的变量数值。这个例子的打印结果将是正确答案`6`。
 
-例外情况是，如果开启了 `ALWAYS_USE_DOUBLE_AS_DECIMAL` 选项，那么在表达式中出现的浮点数都将解析为 BigDecimal，这是为了方便一些用户要求高精度的计算，又不想额外地给浮点数加上 `M` 后缀标记为 BigDecimal：
+例外情况是，如果开启了 `ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL` 选项，那么在表达式中出现的浮点数都将解析为 BigDecimal，这是为了方便一些用户要求高精度的计算，又不想额外地给浮点数加上 `M` 后缀标记为 BigDecimal：
 
 ```java
-    AviatorEvaluator.setOption(Options.ALWAYS_USE_DOUBLE_AS_DECIMAL, true);
+    AviatorEvaluator.setOption(Options.ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL, true);
 ```
 
 Aviator 的示例代码可以在 [example](https://github.com/killme2008/aviator/tree/master/src/test/java/com/googlecode/aviator/example) 里找到。
@@ -466,7 +466,7 @@ Aviator 并不支持日期类型,如果要比较日期,你需要将日期写字�
 如果用户觉的给浮点数添加 `M` 后缀比较繁琐，也可以强制所有浮点数解析为 BigDecimal，通过代码开启下列选项即可：
 
 ```java
-    AviatorEvaluator.setOption(Options.ALWAYS_USE_DOUBLE_AS_DECIMAL, true);
+    AviatorEvaluator.setOption(Options.ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL, true);
 ```
 
 #### 运算
