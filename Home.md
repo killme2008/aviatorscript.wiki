@@ -832,6 +832,15 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 </tr>
 
+
+<tr style="">
+
+<td style="padding:4px 8px">boolean(v)</td>
+
+<td style="padding:4px 8px">将值的类型转为 boolean，除了 nil 和 false，其他都值都将转为布尔值 true。</td>
+
+</tr>
+
 <tr style="">
 
 <td style="padding:4px 8px">str(v)</td>
