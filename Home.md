@@ -168,6 +168,34 @@ Aviator 支持函数调用, 函数调用的风格类似 lua, 下面的例子获�
 通过`string.substring('hello', 1, 2)`获取字符串`'e'`, 然后通过函数`string.contains`判断`e`是否在`'test'`中。可以看到, 函数可以嵌套调用。  
 Aviator 的内置函数列表请看后面。
 
+### lambda函数定义
+
+从 4.0.0 开始， aviator 支持通过 lambda 关键字定义一个匿名函数，并且支持闭包捕获：
+
+```
+AviatorEvaluator.exec("(lambda (x,y) -> x + y end)(x,y)", 1, 2);
+```
+
+上面的例子我们定义了一个接收两个参数的匿名函数 `lambda (x,y) -> x + y end`，然后直接使用 x,y两个变量进行调用，求值的时候传入的x,y分别是１和２，因此结果为３．
+
+匿名函数的基本定义形式是 
+
+```
+lambda (参数1,参数2...) -> 参数体表达式 end
+```
+
+匿名函数可以作为参数使用，也可以作为结果返回，例如下面这个稍微复杂点的例子，也可以看到闭包捕获的效果：
+
+```
+    AviatorEvaluator
+        .exec("(lambda (x) -> lambda(y) -> lambda(z) -> x + y + z end end end)(1)(2)(3)");
+```
+
+我们定义了一个函数，它接收参数 x，然后返回了一个新的函数，这个新函数接收参数 y，新返回的又是另一个新函数，最后这个新函数接收参数 z，并且将 x+y+z　三个参数求和并返回。
+假设这个匿名函数”名称“为s，那么上述表达式的调用结果等价于 `s(1)(2)(3)`，最终就是 1+2+3。
+
+匿名函数更大的用户在于后面的 seq　库配合高阶函数使用。
+
 ### 自定义函数
 
 Aviator 除了内置的函数之外,还允许用户自定义函数,只要实现`com.googlecode.aviator.runtime.type.AviatorFunction`接口, 并注册到`AviatorEvaluator`即可使用. `AviatorFunction`接口十分庞大, 通常来说你并不需要实现所有的方法, 只要根据你的方法的参 数个数, 继承`AbstractFunction`类并`override`相应方法即可。
@@ -234,6 +262,13 @@ getFirstNonNull(a,b,c,d);
 
 当然，同时你仍然覆写特定的 `call` 方法来自定义实现。
 
+自定义函数在 4.0.0　之后也可以通过 lambda　来定义:
+
+```
+AviatorEvaluator.defineFunction("add", "lambda (x,y) -> x + y end");
+AviatorEvaluator.exec("add(1,2)");
+```
+
 ### 加载自定义函数列表
 
 除了通过代码的方式 `AviatorEvaluator.addFunction` 来添加自定义函数之外，你可以在 classpath 下放置一个配置文件 `aviator_functions.config`，内容是一行一行的自定义函数类的完整名称，例如：
@@ -249,6 +284,30 @@ com.example.GetFirstNonNullFunction
 `-Dcom.googlecode.aviator.custom_function_config_file=xxxx.config`
 
 来设置。
+
+#### 函数加载器
+
+从 4.0.0 开始，Aviator 还支持 `FunctionLoader`接口，可以用于自定义函数加载器：
+
+```
+/**
+ * Function loader to load function when function not found.
+ *
+ * @author dennis
+ *
+ */
+public interface FunctionLoader {
+
+  /**
+   * Invoked when function not found
+   *
+   * @param name function name
+   */
+  public AviatorFunction onFunctionNotFound(String name);
+}
+```
+
+用户可以自主实现函数加载器，当函数不能从当前求值器中找到的时候，将调用 loader 的 `onFunctionNotFound`　方法进行查找。自定义的加载器，通过 `AviatorEvaluator.addFunctionLoader(loader)`注册，可以注册多个加载器，加载顺序将按照添加顺序进行查找，其中任何一个找到，都将中断查找过程。
 
 ### 重载运算符
 
