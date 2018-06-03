@@ -117,6 +117,17 @@ AviatorEvaluator.execute("print('hello world'); 1+2+3 ; 100-1");
 
 的结果将是最后一个表达式 `100-1`,也就是 99，但是中间的表达式也将执行，包括打印 hello world。通过在表达式求值过程中加入 println打印，可以方便调试，也可以通过 `Options.TRACE_EVAL`来跟踪执行过程，参见后续章节。
 
+### 求值器多实例
+
+`AviatorEvaluator`是一个全局静态实例，但是很多场景下，你可能想为不同的场景提供一个不同的求值器实例，包括不同的选项配置和自定义函数列表等，那么从 4.0.0开始， Aviator提供了多实例的求值器支持：
+
+```java
+AviatorEvaluatorInstance instance = AviatorEvaluator.newInstance();
+//接下来使用 instance，几乎跟 AviatorEvaluator 没有不同，只是换成了实例方法
+```
+
+
+
 ### 使用变量
 
 想让Aviator对你`say hello`吗? 很简单, 传入你的名字, 让Aviator负责字符串的相加:
