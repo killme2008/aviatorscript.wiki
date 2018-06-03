@@ -107,6 +107,16 @@ Aviator的使用都是集中通过`com.googlecode.aviator.AviatorEvaluator`这�
 
 Aviator 的示例代码可以在 [example](https://github.com/killme2008/aviator/tree/master/src/test/java/com/googlecode/aviator/example) 里找到。
 
+### 多行表达式
+
+从 4.0.0 开始， aviator支持以分号 `;` 隔开的多行表达式，对于多行表达式求值的结果将是最后一个表达式的结果，例如
+
+```
+AviatorEvaluator.execute("print('hello world'); 1+2+3 ; 100-1");
+```
+
+的结果将是最后一个表达式 `100-1`,也就是 99，但是中间的表达式也将执行，包括打印 hello world。通过在表达式求值过程中加入 println打印，可以方便调试，也可以通过 `Options.TRACE_EVAL`来跟踪执行过程，参见后续章节。
+
 ### 使用变量
 
 想让Aviator对你`say hello`吗? 很简单, 传入你的名字, 让Aviator负责字符串的相加:
