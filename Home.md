@@ -430,6 +430,9 @@ AviatorEvaluator.execute("'hello,' + #foo.bars[1].name", env)
 
 引用变量要求以 `#` 符号开始，并且变量名中不能包含其他变量，也就是并不支持 `#foo.bars[i].name` 这样的访问，如果有此类特殊需求，请通过[自定义函数](#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%87%BD%E6%95%B0)实现。
 
+对于一些深度嵌套的 List 或者数组的访问， commons-beanutils还支持类似 `#map.array.[0].name`这样的访问语法，如果不满足JavaBean规范的，请尝试使用这样的语法做嵌套访问。
+
+
 ### nil 对象
 
 `nil`是 Aviator 内置的常量,类似 java 中的`null`,表示空的值。`nil`跟`null`不同的在于,在 java 中`null`只能使用在`==、!=`的比较运算符,而`nil`还可以使用`>、>=、<、<=`等比较运算符。 Aviator 规定,任何对象都比`nil`大除了`nil`本身。用户传入的变量如果为`null`,将自动以`nil`替代。
