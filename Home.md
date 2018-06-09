@@ -1191,12 +1191,4 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 ### 选项列表
 
-`AviatorEvaluator.setOption(opt, val)` 支持的运行时选项包括：
-
-1. `OPTIMIZE_LEVEL`： 优化级别，可以是 `AviatorEvaluator.EVAL` 或者 `AviatorEvaluator.COMPILE`，分别表示执行速度优先还是编译速度优先。默认是 `EVAL`。执行速度优先，会在编译期做一些简单优化，适合表达式相对固定，编译后长期重复运行的场景。
-2. `MATH_CONTEXT`： BigDecmail 的运算精度，默认是 `java.math.MathContext.DECIMAL128`。
-3. `PUT_CAPTURING_GROUPS_INTO_ENV`：是否捕获正则表达式匹配的分组，默认为 true，如果无需获取匹配分组结果，可关闭该选项获得些许性能提升。
-4. `ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL`：将浮点数都解析为 BigDecimal，默认为 false 关闭。
-5. `TRACE_EVAL`：跟踪表达式执行过程，方便调试，默认为 false 关闭。打开后将在标准输出打印每个表达式的求值过程，**该选项极大地影响性能，并且将关闭逻辑运算符的短路运算，请不要在生产环境打开**。
-
-
+`AviatorEvaluator.setOption(opt, val)` 支持定义求值器的行为，完整的 `Options` 枚举选项参见[完整选项说明](https://github.com/killme2008/aviator/wiki/%E5%AE%8C%E6%95%B4%E9%80%89%E9%A1%B9%E5%88%97%E8%A1%A8%E8%AF%B4%E6%98%8E) 
