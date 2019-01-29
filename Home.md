@@ -1100,7 +1100,7 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <td style="padding:4px 8px">reduce(seq,fun,init)</td>
 
-<td style="padding:4px 8px">fun 接收两个参数,第一个是集合元素, 第二个是累积的函数,本函数用于将 fun 作用在集合每个元素和初始值上面,返回 最终的 init 值</td>
+<td style="padding:4px 8px">fun 接收两个参数,第一个是集合元素, 第二个是累积的函数,本函数用于将 fun 作用在结果值和集合的每个元素上面,返回 最终的 init 值</td>
 
 </tr>
 
