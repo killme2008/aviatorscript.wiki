@@ -874,6 +874,30 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <tr style="">
 
+<td style="padding:4px 8px">identity(v)</td>
+
+<td style="padding:4px 8px">返回参数 v 自身，用于跟 seq 库的高阶函数配合使用。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">max(v1,v2,v3, ...)</td>
+
+<td style="padding:4px 8px">返回参数列表中的最大值，比较规则遵循 aviator 规则。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">min(v1,v2,v3, ...)</td>
+
+<td style="padding:4px 8px">返回参数列表中的最小值，比较规则遵循 aviator 规则。</td>
+
+</tr>
+
+<tr style="">
+
 <td style="padding:4px 8px">date_to_string(date,format)</td>
 
 <td style="padding:4px 8px">将 Date 对象转化化特定格式的字符串,2.1.1 新增</td>
@@ -1182,6 +1206,46 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 <td style="padding:4px 8px">seq.or(p1, p2, p3, ...)</td>
 
 <td style="padding:4px 8px">组合多个谓词函数，返回一个新的谓词函数，当 p1, p2, p3... 其中一个返回 true 的时候，新函数立即返回 true，否则返回 false。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.list(p1, p2, p3, ...)</td>
+
+<td style="padding:4px 8px">创建一个 java.util.ArrayList 实例，添加参数到这个集合并返回。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.set(p1, p2, p3, ...)</td>
+
+<td style="padding:4px 8px">创建一个 java.util.HashSet 实例，添加参数到这个集合并返回。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.list(k1, v1, k2, v2, ...)</td>
+
+<td style="padding:4px 8px">创建一个 java.util.HashMap 实例，参数要求偶数个，类似 k1,v1 这样成对作为 key-value 存入 map，返回集合。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.min(coll)</td>
+
+<td style="padding:4px 8px">返回集合中的最小元素，要求集合元素可比较（实现 Comprable 接口），比较规则遵循 aviator 规则。</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.max(coll)</td>
+
+<td style="padding:4px 8px">返回集合中的最大元素，要求集合元素可比较（实现 Comprable 接口），比较规则遵循 aviator 规则。。</td>
 
 </tr>
 
