@@ -1235,6 +1235,33 @@ Aviator 没有提供`if else`语句,但是提供了三元运算符`?:`,形式为
 
 <tr style="">
 
+<td style="padding:4px 8px">seq.add(coll, element) <br/> seq.add(coll, key, value)
+ </td>
+
+<td style="padding:4px 8px">往集合 coll 添加元素，集合可以是 java.util.Collection，也可以是 java.util.Map（三参数版本）</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.remove(coll, element) <br/> seq.add(coll, key, value)
+ </td>
+
+<td style="padding:4px 8px">从集合或者 hash map 中删除元素或者 key</td>
+
+</tr>
+
+<tr style="">
+
+<td style="padding:4px 8px">seq.get(coll, element) <br/> seq.add(coll, key, value)
+ </td>
+
+<td style="padding:4px 8px">从 list、数组或者 hash-map 获取对应的元素值，对于 list 和数组， element 为元素的索引位置（从 0 开始），对于 hash map 来说， element 为 key。</td>
+
+</tr>
+
+<tr style="">
+
 <td style="padding:4px 8px">seq.min(coll)</td>
 
 <td style="padding:4px 8px">返回集合中的最小元素，要求集合元素可比较（实现 Comprable 接口），比较规则遵循 aviator 规则。</td>
