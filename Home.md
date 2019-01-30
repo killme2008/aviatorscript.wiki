@@ -43,6 +43,7 @@ Table of Contents
    * [内置函数](#内置函数)
    * [选项列表](#选项列表)
    * [JavaDoc](http://fnil.net/aviator/apidocs/)
+   * [4.0 功能详解](https://github.com/killme2008/aviator/wiki/4.0-%E5%8A%9F%E8%83%BD%E8%AF%A6%E7%BB%86%E8%A7%A3%E6%9E%90)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
