@@ -282,7 +282,7 @@ public class GetFirstNonNullFunction extends AbstractVariadicFunction {
 
 ```java
 getFirstNonNull(1);
-getFirstNonNull(1,2,3,4,Null,5);
+getFirstNonNull(1,2,3,4,nil,5);
 getFirstNonNull(a,b,c,d);
 ```
 
