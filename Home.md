@@ -13,6 +13,7 @@ Table of Contents
       * [调用函数](#调用函数)
       * [lambda 函数定义](#lambda函数定义)
       * [自定义函数](#自定义函数)
+      * [#批量导入静态方法作为自定义函数](#批量导入静态方法作为自定义函数)
       * [加载自定义函数列表](#加载自定义函数列表)
           * [函数加载器](#函数加载器)
       * [重载运算符](#重载运算符)
@@ -294,6 +295,21 @@ getFirstNonNull(a,b,c,d);
 AviatorEvaluator.defineFunction("add", "lambda (x,y) -> x + y end");
 AviatorEvaluator.exec("add(1,2)");
 ```
+
+## 批量导入静态方法作为自定义函数
+
+从 4.2.2 开始， aviator 还提供了一个更便捷地批量将某个类的静态方法导入为自定义函数的方式，假设你有一个工具类 `StringUtils` ，里面有一系列 public 的静态方法，如 `StringUtils.isBlank` 等，那么通过：
+
+```java
+AviatorEvaluator.addStaticFunctions("str", StringUtils.class);
+```
+
+的方式，就可以将这个类所有公开的静态方法批量导入到 `str` 这个 namespace 下，那么就可以直接调用这些方法：
+
+```
+str.isBlank('')
+```
+
 
 ### 加载自定义函数列表
 
