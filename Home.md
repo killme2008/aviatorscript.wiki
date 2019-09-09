@@ -13,7 +13,7 @@ Table of Contents
       * [调用函数](#调用函数)
       * [lambda 函数定义](#lambda函数定义)
       * [自定义函数](#自定义函数)
-      * [批量导入静态方法作为自定义函数](#批量导入静态方法作为自定义函数)
+      * [使用 Java 类方法作为自定义函数](#使用 Java 类方法作为自定义函数)
       * [加载自定义函数列表](#加载自定义函数列表)
           * [函数加载器](#函数加载器)
       * [重载运算符](#重载运算符)
@@ -296,7 +296,9 @@ AviatorEvaluator.defineFunction("add", "lambda (x,y) -> x + y end");
 AviatorEvaluator.exec("add(1,2)");
 ```
 
-## 批量导入静态方法作为自定义函数
+### 使用 Java 类方法作为自定义函数
+
+#### 静态方法
 
 从 4.2.2 开始， aviator 还提供了一个更便捷地批量将某个类的静态方法导入为自定义函数的方式，假设你有一个工具类 `StringUtils` ，里面有一系列 public 的静态方法，如 `StringUtils.isBlank` 等，那么通过：
 
@@ -309,6 +311,27 @@ AviatorEvaluator.addStaticFunctions("str", StringUtils.class);
 ```
 str.isBlank('')
 ```
+
+#### 实例方法
+
+从 4.2.3 版本开始， aviator 同样支持将 java 某个类的实例方法导入 aviator 求值器作为自定义函数。但是跟通常的 java 方法调用方式 `instance.method(args)` 的方式不一样的是， aviator 要求将 `instance` 这个 this 指针作为第一个参数明确传入。
+
+例如 String 类有很多方法，我们可以批量导入：
+
+```java
+AviatorEvaluator.addInstanceFunctions("s", String.class);
+```
+
+通过 `addInstanceFunctions(namespace, clazz)` 方法导入后，你就可以对所有字符串使用 `String` 的方法，只是实例要求作为第一个参数明确传入，比如调用 `String#indexOf` 方法：
+
+```
+s.indexOf("hello", "l")
+```
+
+输出结果 `2`。
+
+其他调用方法类似，也就是 `instance.method(args)` 调用需要转成 `namespace.method(instance, args)` 的方式。
+
 
 
 ### 加载自定义函数列表
