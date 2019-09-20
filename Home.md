@@ -335,6 +335,39 @@ s.indexOf("hello", "l")
 
 其他调用方法类似，也就是 `instance.method(args)` 调用需要转成 `namespace.method(instance, args)` 的方式。
 
+#### 调用可变参数方法
+
+对于 java 的可变参数方法，本质上转成一个数组来调用，例如下面这个 join 方法：
+
+```java
+  public static String join(final String... args) {
+    if (args == null || args.length == 0) {
+      return "";
+    }
+    StringBuilder sb = new StringBuilder();
+    boolean wasFirst = true;
+    for (int i = 0; i < args.length; i++) {
+      if (wasFirst) {
+        sb.append(args[i]);
+        wasFirst = false;
+      } else {
+        sb.append(",").append(args[i]);
+      }
+    }
+    return sb.toString();
+  }
+```
+
+在使用上面方式导入后，在表达式里必须先用 `seq.array` 创建数组来调用：
+
+```
+test.join(seq.array(java.lang.String, 'hello','dennis'))
+```
+
+返回 `hello,world` 字符串。
+
+
+
 #### 批量导入方法和注解支持
 
 从 4.2.4 开始，如果要同时导入静态方法和实例方法，可以使用 `importFunctions` 方法：
@@ -348,7 +381,7 @@ AviatorEvaluator.importFunctions(StringUtils.class);
 如果想要定制导入的 namespace 和范围，可以对 java 类使用 `Import` 标注：
 
 ```java
-@Import(ns = "test", scopes = {StringUtils.Static})
+@Import(ns = "test", scopes = {ImportScope.Static})
 public class StringUtils {
   ...
  
@@ -360,7 +393,7 @@ public class StringUtils {
 如果想忽略某个方法，可以用 `Ignore` 标注：
 
 ```java
-@Import(ns = "test", scopes = {StringUtils.Static})
+@Import(ns = "test", scopes = {ImportScope.Static})
 public class StringUtils {
   ...
 
@@ -374,7 +407,7 @@ public class StringUtils {
 同时可以用 `Function` 标注导入的方法名字，默认都是原来的方法名：
 
 ```java
-@Import(ns = "test", scopes = {StringUtils.Static})
+@Import(ns = "test", scopes = {ImportScope.Static})
 public class StringUtils {
   ...
 
