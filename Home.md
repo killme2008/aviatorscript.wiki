@@ -16,6 +16,7 @@ Table of Contents
       * [使用Java类方法作为自定义函数](#使用Java类方法作为自定义函数)
           * [导入静态方法](#导入静态方法)
           * [导入实例方法](#导入实例方法)
+          * [批量导入方法和注解支持](#批量导入方法和注解支持)
       * [加载自定义函数列表](#加载自定义函数列表)
           * [函数加载器](#函数加载器)
       * [重载运算符](#重载运算符)
@@ -334,7 +335,55 @@ s.indexOf("hello", "l")
 
 其他调用方法类似，也就是 `instance.method(args)` 调用需要转成 `namespace.method(instance, args)` 的方式。
 
+#### 批量导入方法和注解支持
 
+从 4.2.4 开始，如果要同时导入静态方法和实例方法，可以使用 `importFunctions` 方法：
+
+```java
+AviatorEvaluator.importFunctions(StringUtils.class);
+```
+
+默认的 namespace 是类名 `StringUtils`，因此就可以在表达式里这样用 `StringUtils.isBlank('hello world')`。
+
+如果想要定制导入的 namespace 和范围，可以对 java 类使用 `Import` 标注：
+
+```java
+@Import(ns = "test", scopes = {StringUtils.Static})
+public class StringUtils {
+  ...
+ 
+}
+```
+
+`ns` 指定导入后的 namespace， scopes 指定导入的方法范围。
+
+如果想忽略某个方法，可以用 `Ignore` 标注：
+
+```java
+@Import(ns = "test", scopes = {StringUtils.Static})
+public class StringUtils {
+  ...
+
+  @Ignore
+  public static double test(final double a, final double b) {
+    return a + b;
+  }
+}
+```
+
+同时可以用 `Function` 标注导入的方法名字，默认都是原来的方法名：
+
+```java
+@Import(ns = "test", scopes = {StringUtils.Static})
+public class StringUtils {
+  ...
+
+  @Function(rename = "is_empty")
+  public boolean isEmpty(final String s) {
+    return s.isEmpty();
+  }
+}
+```
 
 ### 加载自定义函数列表
 
