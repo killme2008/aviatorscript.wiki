@@ -379,7 +379,9 @@ AviatorEvaluator.importFunctions(StringUtils.class);
 
 默认的 namespace 是类名 `StringUtils`，因此就可以在表达式里这样用 `StringUtils.isBlank('hello world')`。
 
-如果想要定制导入的 namespace 和范围，可以对 java 类使用 `Import` 标注：
+如果想要更多定制化的东西，可以使用注解。
+
+例如想要定制导入的 namespace 和范围，可以对 java 类使用 `Import` 标注：
 
 ```java
 @Import(ns = "test", scopes = {ImportScope.Static})
