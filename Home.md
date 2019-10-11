@@ -18,6 +18,7 @@ Table of Contents
           * [导入实例方法](#导入实例方法)
           * [调用可变参数方法](#调用可变参数方法)
           * [批量导入方法和注解支持](#批量导入方法和注解支持)
+      * [调用 Java 方法和 Function Missing](https://github.com/killme2008/aviator/wiki/%E8%B0%83%E7%94%A8-Java-%E6%96%B9%E6%B3%95%E5%92%8C-Function-Missing)
       * [加载自定义函数列表](#加载自定义函数列表)
           * [函数加载器](#函数加载器)
       * [重载运算符](#重载运算符)
